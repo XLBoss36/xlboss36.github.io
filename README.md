@@ -22,6 +22,8 @@ js/
   tresor.js           Leitet zurück, wenn der Code nicht eingegeben wurde
 
 spiele/               Jedes Spiel hat einen eigenen Ordner
+  flaggen/            index.html, flaggen.css, flaggen.js
+    daten/            laender.js (Länderliste) und flags/ (Flaggenbilder)
   hangman/            index.html, hangman.css, hangman.js
   memory/             index.html, memory.css, memory.js
   tictactoe/          index.html, tictactoe.css, tictactoe.js
