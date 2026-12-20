@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman – Gabor Wille</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/spiele.css">
+  <link rel="stylesheet" href="hangman.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html"><span class="brand-mark">G</span>Gabor Wille</a>
+      <nav class="nav">
+        <a href="../../index.html#ueber-mich">Über mich</a>
+        <a href="../../index.html#projekte">Projekte</a>
+        <a href="../../index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="../../index.html#projekte">← Alle Projekte</a>
+
+      <div class="game-intro">
+        <h1>Hangman</h1>
+        <p class="muted">Errate das Wort, bevor das Männchen vollständig ist.</p>
+      </div>
+
+      <div class="game-shell">
+        <section class="game-board" aria-label="Spielfeld">
+          <!-- Galgen: Die Teile mit class="hangman-part" werden bei jedem Fehler eingeblendet -->
+          <svg class="gallows" viewBox="0 0 160 180" aria-hidden="true">
+            <line class="frame" x1="10" y1="170" x2="110" y2="170" />
+            <line class="frame" x1="40" y1="170" x2="40" y2="10" />
+            <line class="frame" x1="40" y1="10" x2="110" y2="10" />
+            <line class="frame" x1="110" y1="10" x2="110" y2="30" />
+
+            <circle class="hangman-part" cx="110" cy="46" r="16" />
+            <line class="hangman-part" x1="110" y1="62" x2="110" y2="112" />
+            <line class="hangman-part" x1="110" y1="76" x2="88" y2="96" />
+            <line class="hangman-part" x1="110" y1="76" x2="132" y2="96" />
+            <line class="hangman-part" x1="110" y1="112" x2="92" y2="142" />
+            <line class="hangman-part" x1="110" y1="112" x2="128" y2="142" />
+          </svg>
+
+          <p class="word" id="word"></p>
+          <p class="game-status" id="status" aria-live="polite"></p>
+          <div class="keyboard" id="keyboard"></div>
+        </section>
+
+        <aside class="game-panel">
+          <div class="panel-card">
+            <h2>Statistik</h2>
+            <dl class="stats">
+              <div><dt>Versuche übrig</dt><dd id="attempts">6</dd></div>
+              <div><dt>Falsch geraten</dt><dd id="wrong-letters" class="wrong-letters">–</dd></div>
+              <div><dt>Siege</dt><dd id="wins">0</dd></div>
+              <div><dt>Niederlagen</dt><dd id="losses">0</dd></div>
+            </dl>
+          </div>
+          <div class="panel-card">
+            <h2>So geht's</h2>
+            <p>Wähle Buchstaben über die Buttons oder deine Tastatur. Bei sechs Fehlern ist das Spiel verloren.</p>
+          </div>
+          <button class="button" id="restart" type="button">Neues Spiel</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <a href="../../impressum.html">Impressum</a>
+    </div>
+  </footer>
+
+  <script src="hangman.js"></script>
+</body>
+</html>

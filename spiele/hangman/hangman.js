@@ -7,12 +7,19 @@
 const WORDS = ["hangman", "javascript", "html", "css", "developer"];
 const MAX_MISTAKES = 6; // entspricht den 6 Körperteilen im Bild
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
+const STORAGE_KEY = "hangman-statistik"; // Siege/Niederlagen im Browser speichern
 
 const wordEl = document.getElementById("word");
 const statusEl = document.getElementById("status");
 const keyboardEl = document.getElementById("keyboard");
+const attemptsEl = document.getElementById("attempts");
+const wrongLettersEl = document.getElementById("wrong-letters");
+const winsEl = document.getElementById("wins");
+const lossesEl = document.getElementById("losses");
 const restartBtn = document.getElementById("restart");
 const parts = document.querySelectorAll(".hangman-part");
+
+const stats = JSON.parse(localStorage.getItem(STORAGE_KEY)) || { wins: 0, losses: 0 };
 
 let word = "";
 let guessed = new Set();
@@ -64,7 +71,6 @@ function guess(letter) {
 function render() {
   const won = [...word].every((letter) => guessed.has(letter));
   const lost = mistakes >= MAX_MISTAKES;
-  gameOver = won || lost;
 
   // Wort anzeigen: erratene Buchstaben, sonst Lücke (bei Niederlage aufdecken)
   wordEl.innerHTML = "";
@@ -86,6 +92,11 @@ function render() {
     part.classList.toggle("visible", index < mistakes);
   });
 
+  // Seitenleiste
+  const wrongLetters = [...guessed].filter((letter) => !word.includes(letter));
+  attemptsEl.textContent = MAX_MISTAKES - mistakes;
+  wrongLettersEl.textContent = wrongLetters.length ? wrongLetters.join(" ").toUpperCase() : "–";
+
   // Statuszeile
   statusEl.classList.remove("won", "lost");
   if (won) {
@@ -95,16 +106,25 @@ function render() {
     statusEl.textContent = "Leider verloren – versuch es gleich noch einmal.";
     statusEl.classList.add("lost");
   } else {
-    const left = MAX_MISTAKES - mistakes;
-    statusEl.textContent = left === 1 ? "Noch 1 Fehlversuch übrig" : `Noch ${left} Fehlversuche übrig`;
+    statusEl.textContent = "Wähle einen Buchstaben.";
   }
 
-  // Nach Spielende keine weiteren Eingaben zulassen
-  if (gameOver) {
+  // Spielende: Statistik speichern und keine weiteren Eingaben zulassen
+  if ((won || lost) && !gameOver) {
+    gameOver = true;
+    if (won) {
+      stats.wins++;
+    } else {
+      stats.losses++;
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
     keyboardEl.querySelectorAll("button").forEach((button) => {
       button.disabled = true;
     });
   }
+
+  winsEl.textContent = stats.wins;
+  lossesEl.textContent = stats.losses;
 }
 
 // Eingabe über die echte Tastatur

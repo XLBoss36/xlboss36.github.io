@@ -1,0 +1,67 @@
+/* =========================================================
+   Memory (ergänzt css/style.css und css/spiele.css)
+   ========================================================= */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Jede Karte ist ein Button, der sich beim Aufdecken dreht */
+.memory-card {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.memory-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.memory-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Rückseite (verdeckt) */
+.memory-back {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.18) 0 18%, transparent 19%),
+    var(--accent);
+}
+
+.memory-card:hover:not(.is-flipped) .memory-back {
+  filter: brightness(1.1);
+}
+
+/* Vorderseite (Symbol) */
+.memory-front {
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border: 2px solid var(--tone);
+  color: var(--tone);
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 700;
+}
+
+.memory-card.is-matched .memory-front {
+  background: color-mix(in srgb, var(--tone) 12%, var(--surface));
+}
+
+.memory-card.is-matched {
+  cursor: default;
+}

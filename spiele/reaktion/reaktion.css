@@ -1,0 +1,91 @@
+/* =========================================================
+   Reaktionstest (ergänzt css/style.css und css/spiele.css)
+   Die Farbe der Fläche hängt vom data-state ab.
+   ========================================================= */
+
+.reaction-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 340px;
+  padding: 32px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  /* Bewusst keine Übergangsanimation: Der Farbwechsel muss sofort sichtbar sein */
+}
+
+.reaction-area:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.reaction-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.reaction-text {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* Zustände */
+.reaction-area[data-state="idle"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.reaction-area[data-state="waiting"] {
+  background: #c93c3c;
+  color: #fff;
+}
+
+.reaction-area[data-state="go"] {
+  background: #23a35a;
+  color: #fff;
+}
+
+.reaction-area[data-state="early"] {
+  background: #e0912a;
+  color: #fff;
+}
+
+.reaction-area[data-state="result"],
+.reaction-area[data-state="done"] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Liste der Versuche */
+.attempts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempts li {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.attempts li.is-best {
+  border-color: var(--success);
+  color: var(--success);
+}

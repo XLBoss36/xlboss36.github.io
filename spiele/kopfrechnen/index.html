@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopfrechnen – Gabor Wille</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/spiele.css">
+  <link rel="stylesheet" href="kopfrechnen.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html"><span class="brand-mark">G</span>Gabor Wille</a>
+      <nav class="nav">
+        <a href="../../index.html#ueber-mich">Über mich</a>
+        <a href="../../index.html#projekte">Projekte</a>
+        <a href="../../index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="../../index.html#projekte">← Alle Projekte</a>
+
+      <div class="game-intro">
+        <h1>Kopfrechnen</h1>
+        <p class="muted">Löse in 60 Sekunden so viele Aufgaben wie möglich.</p>
+      </div>
+
+      <div class="game-shell">
+        <section class="game-board" aria-label="Spielfeld">
+          <div class="timer" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>
+
+          <p class="task" id="task">Bereit?</p>
+
+          <form class="answer-form" id="form" autocomplete="off">
+            <input
+              class="answer-input"
+              id="answer"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="?"
+              aria-label="Ergebnis"
+              disabled
+            >
+          </form>
+
+          <p class="game-status" id="status" aria-live="polite">Die Zeit läuft ab dem Klick auf „Start“.</p>
+          <button class="button" id="start" type="button">Start</button>
+        </section>
+
+        <aside class="game-panel">
+          <div class="panel-card">
+            <h2>Statistik</h2>
+            <dl class="stats">
+              <div><dt>Zeit</dt><dd id="time">60 s</dd></div>
+              <div><dt>Gelöst</dt><dd id="score">0</dd></div>
+              <div><dt>Fehler</dt><dd id="mistakes">0</dd></div>
+              <div><dt>Rekord</dt><dd id="highscore">–</dd></div>
+            </dl>
+          </div>
+          <div class="panel-card">
+            <h2>So geht's</h2>
+            <p>Plus und Minus bis 100, Mal und Geteilt im kleinen Einmaleins.</p>
+            <p>Richtige Ergebnisse werden sofort erkannt. Mit Enter prüfst du eine Eingabe – falsche zählen als Fehler.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <a href="../../impressum.html">Impressum</a>
+    </div>
+  </footer>
+
+  <script src="kopfrechnen.js"></script>
+</body>
+</html>

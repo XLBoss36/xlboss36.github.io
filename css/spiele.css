@@ -1,0 +1,175 @@
+/* =========================================================
+   Gemeinsames Layout für alle Spiele (ergänzt css/style.css)
+   Aufbau einer Spielseite:
+     .game-intro   Titel und kurze Beschreibung
+     .game-shell   links das Spielfeld (.game-board),
+                   rechts die Seitenleiste (.game-panel)
+   ========================================================= */
+
+.game-intro {
+  max-width: var(--narrow);
+  margin-bottom: 32px;
+}
+
+.game-intro h1 {
+  margin-bottom: 0.25em;
+}
+
+.game-intro p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.game-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- Spielfeld ---------- */
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 480px;
+  padding: 40px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.game-status {
+  min-height: 1.65em;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.game-status.won {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.game-status.lost {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---------- Seitenleiste ---------- */
+
+.game-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.panel-card {
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.page .panel-card h2 {
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.panel-card p + p {
+  margin-top: 0.6em;
+}
+
+.game-panel .button {
+  width: 100%;
+}
+
+/* Kennzahlen (z. B. Züge, Zeit, Bestwert) */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.stats dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Umschalter mit mehreren Optionen (z. B. Schwierigkeit) */
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.segmented button {
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Wackeln bei Fehlern */
+.shake {
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+
+/* ---------- Kleinere Bildschirme ---------- */
+
+@media (max-width: 900px) {
+  .game-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .game-board {
+    min-height: 0;
+    padding: 28px 16px;
+  }
+
+  .game-panel {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}

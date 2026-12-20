@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gabor Wille</title>
-  <meta name="description" content="Persönliche Website von Gabor Wille – über mich und meine Projekte.">
+  <meta name="description" content="Persönliche Website von Gabor Wille – über mich, meine Projekte und kleine Browser-Spiele.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -12,7 +12,7 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html">Gabor Wille</a>
+      <a class="brand" href="index.html"><span class="brand-mark">G</span>Gabor Wille</a>
       <nav class="nav">
         <a href="#ueber-mich">Über mich</a>
         <a href="#projekte">Projekte</a>
@@ -23,74 +23,185 @@
 
   <main>
 
+    <!-- ===== Startbereich ===== -->
     <section class="hero">
-      <div class="container">
-        <h1>Hallo, ich bin Gabor.</h1>
-        <p class="lead">
-          Schüler mit Interesse an Programmierung, Mathematik und Physik.
-          Auf dieser Seite stelle ich mich kurz vor und zeige einige meiner Projekte.
-        </p>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Persönliche Website</p>
+          <h1>Hallo, ich bin Gabor.</h1>
+          <p class="lead">
+            Schüler mit Interesse an Programmierung, Mathematik und Physik.
+            Hier stelle ich mich kurz vor und zeige meine Projekte –
+            die meisten davon kannst du direkt im Browser ausprobieren.
+          </p>
+          <div class="actions">
+            <a class="button" href="#projekte">Projekte ansehen</a>
+            <a class="button button-secondary" href="#kontakt">Kontakt</a>
+          </div>
+        </div>
+
+        <div class="code-card" aria-hidden="true">
+          <div class="code-card-bar">
+            <span></span><span></span><span></span>
+            <span class="code-card-title">gabor.js</span>
+          </div>
+<pre><code><span class="c">// Kurz zusammengefasst</span>
+<span class="k">const</span> gabor = {
+  <span class="p">rolle</span>: <span class="s">"Schüler"</span>,
+  <span class="p">interessen</span>: [<span class="s">"Programmierung"</span>, <span class="s">"Mathe"</span>,
+               <span class="s">"Physik"</span>, <span class="s">"Sport"</span>],
+  <span class="p">sprachen</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>,
+             <span class="s">"JavaScript"</span>, <span class="s">"Java"</span>],
+  <span class="p">motto</span>: <span class="s">"Verstehen statt auswendig lernen"</span>,
+};</code></pre>
+        </div>
       </div>
     </section>
 
+    <!-- ===== Über mich ===== -->
     <section class="section" id="ueber-mich">
-      <div class="container">
-        <h2>Über mich</h2>
-        <p>
-          Mich interessiert nicht nur, dass etwas funktioniert, sondern auch warum.
-          Neue Themen erarbeite ich mir deshalb gerne gründlich und versuche,
-          die Prinzipien dahinter zu verstehen, statt nur Lösungen zu übernehmen.
-        </p>
-        <p>
-          Bei Projekten gehe ich strukturiert vor und bleibe dran, wenn etwas nicht
-          auf Anhieb klappt. Feedback ist mir dabei wichtig, weil ich daraus am meisten lerne.
-        </p>
-        <p>
-          Neben der Schule mache ich viel Sport und beschäftige mich auch dort
-          mit Training, Ernährung und Regeneration.
-        </p>
-        <ul class="tags">
-          <li>Programmierung</li>
-          <li>Mathematik</li>
-          <li>Physik</li>
-          <li>Technik</li>
-          <li>Sport</li>
+      <div class="container split">
+        <div>
+          <h2>Über mich</h2>
+          <p>
+            Ich bin Schüler und beschäftige mich in meiner Freizeit am liebsten mit
+            Programmierung, Mathematik und Physik. Mich interessiert dabei nicht nur,
+            dass etwas funktioniert, sondern vor allem, warum.
+          </p>
+          <p>
+            Neben der Schule mache ich viel Sport und beschäftige mich auch dort
+            mit Training, Ernährung und Regeneration.
+          </p>
+        </div>
+
+        <ul class="features">
+          <li class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            </div>
+            <h3>Gründlich</h3>
+            <p>Neue Themen erarbeite ich mir so, dass ich die Prinzipien dahinter verstehe.</p>
+          </li>
+          <li class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
+            </div>
+            <h3>Strukturiert</h3>
+            <p>Projekte plane ich Schritt für Schritt und passe den Plan an, wenn es nötig ist.</p>
+          </li>
+          <li class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
+            </div>
+            <h3>Ausdauernd</h3>
+            <p>Klappt etwas nicht auf Anhieb, probiere ich andere Wege aus, bis es funktioniert.</p>
+          </li>
+          <li class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l.9-4.2A8 8 0 1 1 20 12z" /></svg>
+            </div>
+            <h3>Offen für Feedback</h3>
+            <p>Rückmeldungen nehme ich ernst, weil ich daraus am meisten lerne.</p>
+          </li>
         </ul>
       </div>
     </section>
 
+    <!-- ===== Projekte =====
+         Neues Projekt: einfach einen weiteren <li class="card"> kopieren und anpassen. -->
     <section class="section" id="projekte">
       <div class="container">
-        <h2>Projekte</h2>
+        <div class="section-head">
+          <h2>Projekte</h2>
+          <p class="muted">Kleine Spiele für den Browser und weitere Programmierprojekte.</p>
+        </div>
+
         <ul class="projects">
           <li class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h10M7 21V3h9v3" /><circle cx="16" cy="8.5" r="2.5" /><path d="M16 11v5m-2.5-2.5h5" /></svg>
+            </div>
             <h3>Hangman</h3>
-            <p>Das klassische Wörterraten, direkt im Browser spielbar.</p>
-            <ul class="tags">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>
-            <a class="card-link" href="hangman.html">Spielen →</a>
+            <p>Errate das Wort Buchstabe für Buchstabe, bevor das Männchen vollständig ist.</p>
+            <div class="card-footer">
+              <a class="card-link" href="spiele/hangman/index.html">Spielen →</a>
+              <ul class="tags"><li>Browser</li></ul>
+            </div>
           </li>
+
           <li class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="12" rx="1.5" /><rect x="13" y="7" width="8" height="12" rx="1.5" /></svg>
+            </div>
+            <h3>Memory</h3>
+            <p>Finde alle Kartenpaare mit möglichst wenigen Zügen.</p>
+            <div class="card-footer">
+              <a class="card-link" href="spiele/memory/index.html">Spielen →</a>
+              <ul class="tags"><li>Browser</li></ul>
+            </div>
+          </li>
+
+          <li class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /></svg>
+            </div>
+            <h3>Tic-Tac-Toe</h3>
+            <p>Gegen den Computer in zwei Schwierigkeitsstufen oder zu zweit an einem Gerät.</p>
+            <div class="card-footer">
+              <a class="card-link" href="spiele/tictactoe/index.html">Spielen →</a>
+              <ul class="tags"><li>Browser</li></ul>
+            </div>
+          </li>
+
+          <li class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+            </div>
+            <h3>Reaktionstest</h3>
+            <p>Wie schnell reagierst du? Klicke, sobald die Fläche grün wird.</p>
+            <div class="card-footer">
+              <a class="card-link" href="spiele/reaktion/index.html">Spielen →</a>
+              <ul class="tags"><li>Browser</li></ul>
+            </div>
+          </li>
+
+          <li class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" /></svg>
+            </div>
+            <h3>Kopfrechnen</h3>
+            <p>Löse in 60 Sekunden so viele Rechenaufgaben wie möglich.</p>
+            <div class="card-footer">
+              <a class="card-link" href="spiele/kopfrechnen/index.html">Spielen →</a>
+              <ul class="tags"><li>Browser</li></ul>
+            </div>
+          </li>
+
+          <li class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h7v-6h7V6h4" /><circle cx="7" cy="7" r="1.5" /></svg>
+            </div>
             <h3>Snake</h3>
             <p>Das bekannte Snake-Spiel als Desktop-Anwendung, umgesetzt nach einem Tutorial.</p>
-            <ul class="tags">
-              <li>Java</li>
-              <li>Swing</li>
-            </ul>
-            <a class="card-link" href="downloads/Snake.zip" download>Quellcode herunterladen (.zip)</a>
+            <div class="card-footer">
+              <a class="card-link" href="downloads/Snake.zip" download>Download (.zip)</a>
+              <ul class="tags"><li>Java</li></ul>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
+    <!-- ===== Kontakt ===== -->
     <section class="section" id="kontakt">
       <div class="container">
-        <h2>Kontakt</h2>
-        <p class="muted">Fragen oder Feedback? Schreib mir gerne eine E-Mail.</p>
-        <a class="button" href="mailto:gabor-wille@web.de">gabor-wille@web.de</a>
+        <div class="contact">
+          <div>
+            <h2>Kontakt</h2>
+            <p class="muted">Fragen, Feedback oder eine Idee für ein neues Projekt? Schreib mir gerne eine E-Mail.</p>
+          </div>
+          <a class="button" href="mailto:gabor-wille@web.de">gabor-wille@web.de</a>
+        </div>
       </div>
     </section>
 

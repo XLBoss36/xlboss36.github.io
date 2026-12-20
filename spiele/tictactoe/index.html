@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe – Gabor Wille</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/spiele.css">
+  <link rel="stylesheet" href="tictactoe.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html"><span class="brand-mark">G</span>Gabor Wille</a>
+      <nav class="nav">
+        <a href="../../index.html#ueber-mich">Über mich</a>
+        <a href="../../index.html#projekte">Projekte</a>
+        <a href="../../index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="../../index.html#projekte">← Alle Projekte</a>
+
+      <div class="game-intro">
+        <h1>Tic-Tac-Toe</h1>
+        <p class="muted">Drei in einer Reihe gewinnen – waagerecht, senkrecht oder diagonal.</p>
+      </div>
+
+      <div class="game-shell">
+        <section class="game-board" aria-label="Spielfeld">
+          <p class="game-status" id="status" aria-live="polite"></p>
+          <div class="ttt-grid" id="grid"></div>
+        </section>
+
+        <aside class="game-panel">
+          <div class="panel-card">
+            <h2>Gegner</h2>
+            <div class="segmented" id="modes">
+              <button type="button" data-mode="leicht" aria-pressed="false">Leicht</button>
+              <button type="button" data-mode="schwer" aria-pressed="true">Schwer</button>
+              <button type="button" data-mode="zweier" aria-pressed="false">Zu zweit</button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <h2>Punktestand</h2>
+            <dl class="stats stats-3">
+              <div><dt id="label-x">Du</dt><dd id="score-x">0</dd></div>
+              <div><dt>Remis</dt><dd id="score-draw">0</dd></div>
+              <div><dt id="label-o">Computer</dt><dd id="score-o">0</dd></div>
+            </dl>
+          </div>
+          <div class="panel-card">
+            <h2>So geht's</h2>
+            <p>Wer anfängt, wechselt jede Runde. Auf „Schwer“ spielt der Computer fehlerfrei – mehr als ein Unentschieden ist dann nicht möglich.</p>
+          </div>
+          <button class="button" id="restart" type="button">Neue Runde</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <a href="../../impressum.html">Impressum</a>
+    </div>
+  </footer>
+
+  <script src="tictactoe.js"></script>
+</body>
+</html>

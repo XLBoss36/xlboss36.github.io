@@ -1,27 +1,11 @@
 /* =========================================================
-   Hangman (ergänzt css/style.css)
+   Hangman (ergänzt css/style.css und css/spiele.css)
    ========================================================= */
-
-:root {
-  --success: #2e9e5b;
-  --danger: #d64545;
-}
-
-.game {
-  display: grid;
-  justify-items: center;
-  gap: 24px;
-  margin-top: 32px;
-  padding: 32px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
 
 /* ---------- Galgen ---------- */
 
 .gallows {
-  width: 150px;
+  width: 170px;
   height: auto;
 }
 
@@ -55,7 +39,7 @@
   gap: 8px;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 600;
 }
 
@@ -69,23 +53,13 @@
   color: var(--danger);
 }
 
-/* ---------- Statuszeile ---------- */
-
-.status {
-  min-height: 1.65em;
-  margin: 0;
-  color: var(--muted);
-  text-align: center;
-}
-
-.status.won {
-  color: var(--success);
-  font-weight: 600;
-}
-
-.status.lost {
+/* Falsche Buchstaben in der Seitenleiste */
+.stats .wrong-letters {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 2.25rem;
+  letter-spacing: 0.1em;
   color: var(--danger);
-  font-weight: 600;
 }
 
 /* ---------- Buchstaben-Tastatur ---------- */
@@ -95,7 +69,7 @@
   grid-template-columns: repeat(9, 1fr);
   gap: 6px;
   width: 100%;
-  max-width: 460px;
+  max-width: 500px;
 }
 
 .keyboard button {
@@ -129,11 +103,7 @@
   text-decoration: line-through;
 }
 
-@media (max-width: 560px) {
-  .game {
-    padding: 24px 14px;
-  }
-
+@media (max-width: 600px) {
   .keyboard {
     grid-template-columns: repeat(7, 1fr);
   }
