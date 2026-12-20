@@ -1,94 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hangman Game</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    #word-display {
-      font-size: 24px;
-      margin: 20px 0;
-    }
-
-    #guess-input {
-      font-size: 18px;
-      margin-top: 10px;
-    }
-
-    #message {
-      margin-top: 10px;
-      color: red;
-    }
-  </style>
+  <title>Hangman – Gabor Wille</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hangman.css">
 </head>
 <body>
 
-  <h1>Hangman Game</h1>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Gabor Wille</a>
+      <nav class="nav">
+        <a href="index.html#ueber-mich">Über mich</a>
+        <a href="index.html#projekte">Projekte</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
 
-  <div id="word-display"></div>
-  <input type="text" id="guess-input" placeholder="Enter a letter">
-  <button onclick="guessLetter()">Guess</button>
-  <p id="message"></p>
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="index.html#projekte">← Zurück zu den Projekten</a>
+      <h1>Hangman</h1>
+      <p class="muted">
+        Errate das Wort, bevor das Männchen vollständig ist.
+        Du kannst die Buttons oder deine Tastatur verwenden.
+      </p>
 
-  <script>
-    // Array of words for the game
-    const words = ["hangman", "javascript", "html", "css", "developer"];
+      <div class="game">
+        <!-- Galgen: Die Teile mit class="hangman-part" werden bei jedem Fehler eingeblendet -->
+        <svg class="gallows" viewBox="0 0 160 180" aria-hidden="true">
+          <line class="frame" x1="10" y1="170" x2="110" y2="170" />
+          <line class="frame" x1="40" y1="170" x2="40" y2="10" />
+          <line class="frame" x1="40" y1="10" x2="110" y2="10" />
+          <line class="frame" x1="110" y1="10" x2="110" y2="30" />
 
-    // Select a random word from the array
-    let selectedWord = words[Math.floor(Math.random() * words.length)];
+          <circle class="hangman-part" cx="110" cy="46" r="16" />
+          <line class="hangman-part" x1="110" y1="62" x2="110" y2="112" />
+          <line class="hangman-part" x1="110" y1="76" x2="88" y2="96" />
+          <line class="hangman-part" x1="110" y1="76" x2="132" y2="96" />
+          <line class="hangman-part" x1="110" y1="112" x2="92" y2="142" />
+          <line class="hangman-part" x1="110" y1="112" x2="128" y2="142" />
+        </svg>
 
-    // Array to store correctly guessed letters
-    let correctGuesses = Array(selectedWord.length).fill("_");
+        <p class="word" id="word"></p>
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="keyboard" id="keyboard"></div>
+        <button class="button button-secondary" id="restart" type="button">Neues Spiel</button>
+      </div>
+    </div>
+  </main>
 
-    // Variable to track remaining attempts
-    let remainingAttempts = 6;
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <a href="impressum.html">Impressum</a>
+    </div>
+  </footer>
 
-    // Display the initial state of the word
-    document.getElementById("word-display").innerText = correctGuesses.join(" ");
-
-    // Function to handle letter guessing
-    function guessLetter() {
-      const guessInput = document.getElementById("guess-input");
-      const guessedLetter = guessInput.value.toLowerCase();
-
-      if (guessedLetter.length !== 1 || !/[a-z]/.test(guessedLetter)) {
-        document.getElementById("message").innerText = "Please enter a valid single letter.";
-        return;
-      }
-
-      if (selectedWord.includes(guessedLetter)) {
-        // Update correct guesses and display
-        for (let i = 0; i < selectedWord.length; i++) {
-          if (selectedWord[i] === guessedLetter) {
-            correctGuesses[i] = guessedLetter;
-          }
-        }
-
-        document.getElementById("word-display").innerText = correctGuesses.join(" ");
-
-        // Check if the entire word has been guessed
-        if (!correctGuesses.includes("_")) {
-          document.getElementById("message").innerText = "Congratulations! You guessed the word!";
-        }
-      } else {
-        // Incorrect guess
-        remainingAttempts--;
-        document.getElementById("message").innerText = `Incorrect! ${remainingAttempts} attempts remaining.`;
-
-        // Check if no attempts left
-        if (remainingAttempts === 0) {
-          document.getElementById("message").innerText = `Sorry, you ran out of attempts. The word was "${selectedWord}".`;
-        }
-      }
-
-      // Clear input field
-      guessInput.value = "";
-    }
-  </script>
+  <script src="js/hangman.js"></script>
 </body>
 </html>

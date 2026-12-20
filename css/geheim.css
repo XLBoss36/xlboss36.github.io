@@ -1,0 +1,158 @@
+/* =========================================================
+   Geheime Seiten (geheim.html und tresor.html)
+   Ergänzt css/style.css und überschreibt dessen Farben
+   mit einem dunklen Look.
+   ========================================================= */
+
+.vault-page {
+  --bg: #0d0f12;
+  --surface: #151920;
+  --text: #e6e8eb;
+  --muted: #8a919c;
+  --border: #262c36;
+  --accent: #4ade80;
+  --accent-glow: rgba(74, 222, 128, 0.18);
+  --danger: #f87171;
+
+  background: radial-gradient(circle at 50% 0%, #1a2130 0%, var(--bg) 65%);
+}
+
+.vault {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 48px 20px;
+}
+
+/* ---------- Karte ---------- */
+
+.vault-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.vault-card.is-open {
+  max-width: 480px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.vault-card h1 {
+  font-size: 1.6rem;
+}
+
+.vault-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-open .vault-icon,
+.is-unlocked .vault-icon {
+  stroke: var(--accent);
+}
+
+.vault-eyebrow {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.is-open .vault-eyebrow {
+  color: var(--accent);
+}
+
+.vault-signature {
+  margin: 1.5em 0 0;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+/* ---------- Code-Eingabe ---------- */
+
+.code-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.code-input {
+  width: 100%;
+  padding: 12px 0 12px 0.6em; /* links etwas mehr Platz wegen letter-spacing */
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  letter-spacing: 0.6em;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.code-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.vault-page .button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- Meldungen ---------- */
+
+.vault-message {
+  min-height: 1.65em;
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+}
+
+.vault-message.error {
+  color: var(--danger);
+}
+
+.vault-message.success {
+  color: var(--accent);
+}
+
+.vault-back {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.vault-back:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Wackeln bei falschem Code */
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}

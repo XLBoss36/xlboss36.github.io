@@ -1,75 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <title>Gabors Website</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabor Wille</title>
+  <meta name="description" content="Persönliche Website von Gabor Wille – über mich und meine Projekte.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <table>
-        <tr class="secondheight">
-            <td id="colorchange" class="top" width="20%">
-                <p>Portfolio von <br> Gabor Wille</p>
-            </td>
-            <td id="colorchange" widht="80%">
-                <h1>
-                    Willkommen auf meiner kleinen Website
-                </h1>
-            </td>
 
-        </tr>
-        <tr class="firstheight">
-            <td id="colorchange" class="top">
-                <p>
-                    <h2> 
-                        Meine Projekte
-                    </h2>
-                    <a href="hangman.html">Hangman</a>
-                </p>
-            </td>
-            <td id="colorchange" class="top">
-                <b>
-                    Hallo, Ich bin Gabor! Falls du mich noch nicht kennst, kannst du dir ja einfach diese kurze Beschreibung von mir durchlesen (natürlich selbst geschrieben :)
-                </b>
-
-                <p>
-                    Ich bin ein Mensch, der selten mit einer einfachen Antwort zufrieden ist. Wenn mich etwas interessiert, möchte ich es nicht nur anwenden können, sondern wirklich verstehen. Ich möchte wissen, warum etwas funktioniert und welche Zusammenhänge dahinterstehen. Diese Neugier begleitet mich in vielen Bereichen meines Lebens (egal ob Programmieren, Mathematik, Physik, Sport, Technik oder kreative Projekte).
-                </p>
-                <p>
-                    Lernen bedeutet für mich nicht nur, Wissen aufzunehmen, sondern die Welt besser zu verstehen. Ich arbeite mich gerne in neue Themen ein und versuche, Dinge nicht einfach auswendig zu lernen, sondern ihre Prinzipien zu begreifen. Dadurch entsteht Wissen, das langfristig bleibt und mir auch in neuen Situationen hilft.
-                </p>
-                <p>
-                    Eine meiner größten Stärken ist meine Ausdauer. Wenn ich mir ein Ziel gesetzt habe, gebe ich nicht schnell auf. Probleme sehe ich nicht als Grund zum Scheitern, sondern als Herausforderungen, für die ich eine Lösung finden kann. Auch wenn etwas nicht sofort funktioniert, bleibe ich dran, probiere neue Wege aus und lerne aus meinen Fehlern.
-                </p>
-                <p>
-                    Ich arbeite gerne strukturiert und denke mehrere Schritte voraus. Bei Projekten überlege ich mir, wie ich am besten vorgehen kann, bin aber gleichzeitig offen dafür, meine Pläne anzupassen. Feedback nehme ich ernst, weil ich nicht nur bestätigt werden möchte, sondern mich wirklich verbessern will.
-                </p>
-                <p>
-                    Ich habe hohe Ansprüche an mich selbst und möchte Dinge möglichst gut machen. Dadurch investiere ich oft viel Zeit und beschäftige mich intensiv mit Details. Manchmal denke ich vielleicht länger über eine Entscheidung nach, als nötig wäre, aber genau dieser Anspruch hilft mir auch dabei, mich kontinuierlich weiterzuentwickeln.
-                </p>
-                <p>
-                    Auch im Sport versuche ich nicht einfach nur hart zu trainieren, sondern möglichst sinnvoll. Ich beschäftige mich mit Training, Ernährung, Regeneration und langfristiger Entwicklung, weil ich nicht nur kurzfristige Erfolge erreichen möchte. Große Ziele motivieren mich, und ich weiß, dass sie durch viele kleine Schritte erreicht werden.
-                </p>
-                <p>
-                    Ich bin ein analytischer Mensch und versuche, komplexe Probleme in kleinere Teile zu zerlegen. Dadurch kann ich Zusammenhänge erkennen und Lösungen finden. Gleichzeitig interessiere ich mich für viele verschiedene Themen und finde es spannend, Verbindungen zwischen ihnen zu entdecken.
-                </p>
-                <p>
-                    Im Umgang mit anderen Menschen sind mir Ehrlichkeit, Vertrauen und Verständnis wichtig. Ich versuche zuzuhören, andere ernst zu nehmen und ihre Perspektiven zu verstehen. Ich möchte Menschen nicht vorschnell beurteilen, sondern nachvollziehen, warum sie so handeln, wie sie handeln.
-                </p>
-                <p>
-                    Natürlich habe ich auch Schwächen. Ich denke manchmal sehr viel nach und bin häufig kritisch mit mir selbst. Ich frage mich oft, was ich besser machen könnte, und setze meine eigenen Ansprüche manchmal sehr hoch. Gleichzeitig ist genau diese Eigenschaft auch ein Antrieb, weil sie mich motiviert, nicht stehen zu bleiben und mich weiterzuentwickeln.
-                </p>
-                <p>
-                    Ich glaube, dass Erfolg nicht nur durch Talent entsteht, sondern vor allem durch Neugier, Disziplin, Geduld und die Bereitschaft, ständig dazuzulernen. Meine größte Stärke ist deshalb nicht nur das, was ich heute bereits kann, sondern meine Einstellung: Ich möchte mich immer weiterentwickeln und jeden Tag ein kleines Stück besser werden (als Schüler, als Sportler, als Programmierer und vor allem als Mensch).
-                </p>
-            </td>
-
-        </tr>
-    </table>
-
-
-    <div class="impressum">
-        <p>Website by Gabor Wille</p>
-        <p>gabor-wille@web.de</p> 
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Gabor Wille</a>
+      <nav class="nav">
+        <a href="#ueber-mich">Über mich</a>
+        <a href="#projekte">Projekte</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
     </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Hallo, ich bin Gabor.</h1>
+        <p class="lead">
+          Schüler mit Interesse an Programmierung, Mathematik und Physik.
+          Auf dieser Seite stelle ich mich kurz vor und zeige einige meiner Projekte.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="ueber-mich">
+      <div class="container">
+        <h2>Über mich</h2>
+        <p>
+          Mich interessiert nicht nur, dass etwas funktioniert, sondern auch warum.
+          Neue Themen erarbeite ich mir deshalb gerne gründlich und versuche,
+          die Prinzipien dahinter zu verstehen, statt nur Lösungen zu übernehmen.
+        </p>
+        <p>
+          Bei Projekten gehe ich strukturiert vor und bleibe dran, wenn etwas nicht
+          auf Anhieb klappt. Feedback ist mir dabei wichtig, weil ich daraus am meisten lerne.
+        </p>
+        <p>
+          Neben der Schule mache ich viel Sport und beschäftige mich auch dort
+          mit Training, Ernährung und Regeneration.
+        </p>
+        <ul class="tags">
+          <li>Programmierung</li>
+          <li>Mathematik</li>
+          <li>Physik</li>
+          <li>Technik</li>
+          <li>Sport</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projekte">
+      <div class="container">
+        <h2>Projekte</h2>
+        <ul class="projects">
+          <li class="card">
+            <h3>Hangman</h3>
+            <p>Das klassische Wörterraten, direkt im Browser spielbar.</p>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a class="card-link" href="hangman.html">Spielen →</a>
+          </li>
+          <li class="card">
+            <h3>Snake</h3>
+            <p>Das bekannte Snake-Spiel als Desktop-Anwendung, umgesetzt nach einem Tutorial.</p>
+            <ul class="tags">
+              <li>Java</li>
+              <li>Swing</li>
+            </ul>
+            <a class="card-link" href="downloads/Snake.zip" download>Quellcode herunterladen (.zip)</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="kontakt">
+      <div class="container">
+        <h2>Kontakt</h2>
+        <p class="muted">Fragen oder Feedback? Schreib mir gerne eine E-Mail.</p>
+        <a class="button" href="mailto:gabor-wille@web.de">gabor-wille@web.de</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <button class="secret-trigger" id="secret-trigger" type="button" tabindex="-1" aria-hidden="true"></button>
+      <a href="impressum.html">Impressum</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
