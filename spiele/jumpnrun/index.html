@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jump and Run – Gabor Wille</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/spiele.css">
+  <link rel="stylesheet" href="jumpnrun.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html"><span class="brand-mark">G</span>Gabor Wille</a>
+      <nav class="nav">
+        <a href="../../index.html#ueber-mich">Über mich</a>
+        <a href="../../index.html#projekte">Projekte</a>
+        <a href="../../index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="../../index.html#projekte">← Alle Projekte</a>
+
+      <div class="game-intro">
+        <h1>Jump and Run</h1>
+        <p class="muted">Springe über die Steine und überlebe so viele Phasen wie möglich.</p>
+      </div>
+
+      <div class="game-shell">
+        <section class="game-board runner-board" aria-label="Spielfeld">
+          <div class="runner" id="runner">
+            <canvas id="canvas" width="900" height="600" aria-label="Spielfeld von Jump and Run"></canvas>
+
+            <div class="runner-overlay" id="overlay-start">
+              <h2>Jump and Run</h2>
+              <p>Springe über die Steine, ohne sie zu berühren. Mit der Zeit werden sie schneller!</p>
+              <p class="runner-hint">Springen: Leertaste, W oder ↑ · Am Handy: aufs Spielfeld tippen</p>
+              <button class="button" id="start" type="button" disabled>Lädt …</button>
+            </div>
+
+            <div class="runner-overlay" id="overlay-pause" hidden>
+              <h2>Pausiert</h2>
+              <button class="button" type="button">Weiterspielen</button>
+            </div>
+
+            <div class="runner-overlay" id="overlay-gameover" hidden>
+              <h2>Game Over</h2>
+              <p class="runner-score">Dein Score: <strong id="final-score">0</strong></p>
+              <p>Dein Highscore: <span id="final-highscore">0</span></p>
+              <p class="runner-record" id="new-record" hidden>Neuer Highscore!</p>
+              <button class="button" type="button">Neustart</button>
+            </div>
+          </div>
+
+          <div class="runner-controls">
+            <p class="rotate-hint">Tipp: Dreh dein Handy quer, dann wird das Spielfeld größer.</p>
+            <button class="button button-secondary" id="pause-btn" type="button" disabled>Pause</button>
+            <button class="button button-secondary" id="fullscreen-btn" type="button" hidden>Vollbild</button>
+          </div>
+        </section>
+
+        <aside class="game-panel">
+          <div class="panel-card">
+            <h2>Statistik</h2>
+            <dl class="stats">
+              <div><dt>Highscore</dt><dd id="highscore">0</dd></div>
+              <div><dt>Letzter Lauf</dt><dd id="last-run">–</dd></div>
+              <div><dt>Läufe</dt><dd id="runs">0</dd></div>
+              <div><dt>Beste Phase</dt><dd id="best-phase">–</dd></div>
+            </dl>
+          </div>
+          <div class="panel-card">
+            <h2>Steuerung</h2>
+            <p>Springen mit Leertaste, W oder Pfeil nach oben. Am Handy tippst du einfach aufs Spielfeld.</p>
+            <p>Gedrückt halten heißt: immer wieder springen. Pause mit Esc.</p>
+          </div>
+          <div class="panel-card">
+            <h2>Deine besten Läufe</h2>
+            <ol class="best-list" id="best-list"></ol>
+            <p class="best-note">Gespeichert nur auf diesem Gerät.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <a href="../../impressum.html">Impressum</a>
+    </div>
+  </footer>
+
+  <!-- Reihenfolge wichtig: erst Einstellungen und Klassen, dann der Spielablauf -->
+  <script src="einstellungen.js"></script>
+  <script src="player.js"></script>
+  <script src="obstacle.js"></script>
+  <script src="world.js"></script>
+  <script src="jumpnrun.js"></script>
+</body>
+</html>

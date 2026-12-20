@@ -557,6 +557,18 @@ a:hover {
   }
 }
 
+/* ---------- Niedrige Bildschirme (Handy quer) ---------- */
+
+@media (max-height: 500px) {
+  .site-header {
+    position: static; /* Kopfzeile scrollt mit, damit mehr Platz bleibt */
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
 /* ---------- Smartphones ---------- */
 
 @media (max-width: 600px) {

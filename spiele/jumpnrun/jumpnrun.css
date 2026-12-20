@@ -1,0 +1,226 @@
+/* =========================================================
+   Jump and Run (ergänzt css/style.css und css/spiele.css)
+   ========================================================= */
+
+.runner-board {
+  gap: 14px;
+  min-height: 0;
+  padding: 16px;
+}
+
+/* Spielfeld: Canvas mit Einblendungen darüber */
+.runner {
+  position: relative;
+  width: 100%;
+  /* nie höher als der Bildschirm (Seitenverhältnis 3:2) */
+  max-width: calc((100vh - 40px) * 1.5);
+  max-width: calc((100dvh - 40px) * 1.5);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #5b9bff;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+/* Während des Spiels: kein Scrollen oder Zoomen beim Tippen */
+.runner.is-running {
+  touch-action: none;
+}
+
+.runner canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+/* ---------- Einblendungen (Start, Pause, Game Over) ---------- */
+
+.runner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 6%;
+  background: rgba(12, 18, 36, 0.6);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: #fff;
+  font-size: clamp(0.8rem, 2.1cqw, 1.05rem);
+  text-align: center;
+  cursor: pointer;
+}
+
+.page .runner-overlay h2 {
+  margin: 0;
+  font-size: 2.3em;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.runner-overlay p {
+  max-width: 32em;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.runner-overlay .button {
+  margin-top: 0.5em;
+}
+
+.runner-hint {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.runner-score strong {
+  font-size: 1.6em;
+}
+
+.runner-overlay .runner-record {
+  color: #ffd54a;
+  font-weight: 700;
+}
+
+/* Kleines Spielfeld (Handy hochkant): weniger Text */
+@container (max-width: 440px) {
+  .runner-hint {
+    display: none;
+  }
+
+  .page .runner-overlay h2 {
+    font-size: 1.7em;
+  }
+
+  .runner-overlay .button {
+    padding: 8px 16px;
+  }
+}
+
+/* ---------- Buttons unter dem Spielfeld ---------- */
+
+.runner-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+
+.runner-controls .button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.runner-controls .button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rotate-hint {
+  display: none;
+  margin: 0 auto 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .rotate-hint {
+    display: block;
+  }
+}
+
+/* ---------- Vollbild ---------- */
+
+.runner:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  border-radius: 0;
+  background: #000;
+}
+
+.runner:fullscreen canvas {
+  width: min(100vw, 150vh);
+}
+
+.runner:-webkit-full-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+  background: #000;
+}
+
+.runner:-webkit-full-screen canvas {
+  width: min(100vw, 150vh);
+}
+
+/* ---------- Bestenliste ---------- */
+
+.best-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: platz;
+}
+
+.best-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  counter-increment: platz;
+  font-variant-numeric: tabular-nums;
+}
+
+.best-list li::before {
+  content: counter(platz) ".";
+  width: 1.4em;
+  color: var(--muted);
+}
+
+.best-list li strong {
+  flex: 1;
+}
+
+.best-list li span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.best-list li.is-empty {
+  border: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.best-list li.is-empty::before {
+  content: none;
+}
+
+.panel-card .best-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .runner-board {
+    padding: 10px;
+  }
+}

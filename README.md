@@ -24,6 +24,10 @@ js/
 spiele/               Jedes Spiel hat einen eigenen Ordner
   flaggen/            index.html, flaggen.css, flaggen.js
     daten/            laender.js (Länderliste) und flags/ (Flaggenbilder)
+  jumpnrun/           index.html, jumpnrun.css und mehrere Skripte:
+                        einstellungen.js (Tempo, Phasen), player.js,
+                        obstacle.js, world.js, jumpnrun.js (Ablauf)
+    imgs/             Grafiken (Himmel, Gras, Spielfigur)
   hangman/            index.html, hangman.css, hangman.js
   memory/             index.html, memory.css, memory.js
   tictactoe/          index.html, tictactoe.css, tictactoe.js
