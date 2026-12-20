@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gesperrter Bereich</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/geheim.css">
+</head>
+<body class="vault-page">
+
+  <main class="vault">
+    <div class="vault-card" id="vault-card">
+      <!-- Geschlossenes Schloss -->
+      <svg class="vault-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </svg>
+
+      <p class="vault-eyebrow">Zugriff verweigert</p>
+      <h1>Gesperrter Bereich</h1>
+      <p class="muted">Gib den dreistelligen Code ein, um fortzufahren.</p>
+
+      <form class="code-form" id="code-form" novalidate>
+        <input
+          class="code-input"
+          id="code-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="3"
+          autocomplete="off"
+          placeholder="•••"
+          aria-label="Code"
+          autofocus
+        >
+        <button class="button" type="submit">Entsperren</button>
+      </form>
+
+      <p class="vault-message" id="vault-message" aria-live="polite"></p>
+    </div>
+
+    <a class="vault-back" href="index.html">← Zurück zur Startseite</a>
+  </main>
+
+  <script src="js/geheim.js"></script>
+</body>
+</html>

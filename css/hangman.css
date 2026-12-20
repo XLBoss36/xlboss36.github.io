@@ -1,0 +1,149 @@
+/* =========================================================
+   Hangman (ergänzt css/style.css)
+   ========================================================= */
+
+:root {
+  --success: #2e9e5b;
+  --danger: #d64545;
+}
+
+.game {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 32px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Galgen ---------- */
+
+.gallows {
+  width: 150px;
+  height: auto;
+}
+
+.gallows line,
+.gallows circle {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.gallows .frame {
+  stroke: var(--muted);
+}
+
+.hangman-part {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hangman-part.visible {
+  opacity: 1;
+}
+
+/* ---------- Gesuchtes Wort ---------- */
+
+.word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.word span {
+  width: 1.3em;
+  text-align: center;
+  border-bottom: 3px solid var(--border);
+}
+
+.word span.missed {
+  color: var(--danger);
+}
+
+/* ---------- Statuszeile ---------- */
+
+.status {
+  min-height: 1.65em;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.status.won {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.status.lost {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---------- Buchstaben-Tastatur ---------- */
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.keyboard button {
+  padding: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.keyboard button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.keyboard button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.keyboard button.correct {
+  border-color: var(--success);
+  color: var(--success);
+  opacity: 1;
+}
+
+.keyboard button.wrong {
+  text-decoration: line-through;
+}
+
+@media (max-width: 560px) {
+  .game {
+    padding: 24px 14px;
+  }
+
+  .keyboard {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .word {
+    gap: 6px;
+    font-size: 1.25rem;
+  }
+
+  .word span {
+    width: 1.1em;
+  }
+}
