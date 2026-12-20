@@ -1,0 +1,66 @@
+/* =========================================================
+   Kopfrechnen (ergänzt css/style.css und css/spiele.css)
+   ========================================================= */
+
+/* Zeitbalken oben im Spielfeld */
+.timer {
+  width: 100%;
+  max-width: 420px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.timer-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.timer-fill.is-low {
+  background: var(--danger);
+}
+
+/* Aktuelle Aufgabe */
+.task {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer-form {
+  width: 100%;
+  max-width: 220px;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.answer-input:focus {
+  border-color: var(--accent);
+}
+
+.answer-input.is-correct {
+  border-color: var(--success);
+}
+
+.answer-input.is-wrong {
+  border-color: var(--danger);
+}

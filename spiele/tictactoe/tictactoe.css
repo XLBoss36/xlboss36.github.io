@@ -1,0 +1,56 @@
+/* =========================================================
+   Tic-Tac-Toe (ergänzt css/style.css und css/spiele.css)
+   ========================================================= */
+
+:root {
+  --player-x: var(--accent);
+  --player-o: #e07a1f;
+}
+
+.ttt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.ttt-cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  font-family: var(--font);
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ttt-cell:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell.x {
+  color: var(--player-x);
+}
+
+.ttt-cell.o {
+  color: var(--player-o);
+}
+
+/* Gewinnreihe hervorheben */
+.ttt-cell.win {
+  background: color-mix(in srgb, var(--success) 15%, var(--surface));
+  border-color: var(--success);
+}
+
+.stats-3 {
+  grid-template-columns: repeat(3, 1fr);
+}

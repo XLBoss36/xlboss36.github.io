@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory – Gabor Wille</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/spiele.css">
+  <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../index.html"><span class="brand-mark">G</span>Gabor Wille</a>
+      <nav class="nav">
+        <a href="../../index.html#ueber-mich">Über mich</a>
+        <a href="../../index.html#projekte">Projekte</a>
+        <a href="../../index.html#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <a class="back-link" href="../../index.html#projekte">← Alle Projekte</a>
+
+      <div class="game-intro">
+        <h1>Memory</h1>
+        <p class="muted">Finde alle acht Paare mit möglichst wenigen Zügen.</p>
+      </div>
+
+      <div class="game-shell">
+        <section class="game-board" aria-label="Spielfeld">
+          <div class="memory-grid" id="grid"></div>
+          <p class="game-status" id="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="game-panel">
+          <div class="panel-card">
+            <h2>Statistik</h2>
+            <dl class="stats">
+              <div><dt>Züge</dt><dd id="moves">0</dd></div>
+              <div><dt>Paare</dt><dd id="pairs">0 / 8</dd></div>
+              <div><dt>Zeit</dt><dd id="time">0:00</dd></div>
+              <div><dt>Bestwert</dt><dd id="best">–</dd></div>
+            </dl>
+          </div>
+          <div class="panel-card">
+            <h2>So geht's</h2>
+            <p>Decke pro Zug zwei Karten auf. Passen sie zusammen, bleiben sie offen. Der Bestwert zählt die wenigsten Züge.</p>
+          </div>
+          <button class="button" id="restart" type="button">Neues Spiel</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Gabor Wille</span>
+      <a href="../../impressum.html">Impressum</a>
+    </div>
+  </footer>
+
+  <script src="memory.js"></script>
+</body>
+</html>
