@@ -224,3 +224,164 @@
     padding: 10px;
   }
 }
+
+/* ---------- Online-Bestenliste ---------- */
+
+.online {
+  margin-top: 48px;
+}
+
+.page .online > h2 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+}
+
+/* gleiche Spalten wie das Spiel darüber */
+.online-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.runner-overlay .runner-online {
+  min-height: 1.2em;
+  font-size: 0.9em;
+  color: #cfe0ff;
+}
+
+.online-liste {
+  max-height: 480px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.online-liste li {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.online-liste li:nth-child(-n + 3) .platz {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.online-liste li.is-eigen {
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.online-liste .platz {
+  color: var(--muted);
+}
+
+.online-liste .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-liste .punkte {
+  font-weight: 700;
+}
+
+.tag-alt {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.panel-card .online-hinweis {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.panel-card .online-hinweis:empty {
+  display: none;
+}
+
+#liste-start .button {
+  margin-top: 14px;
+}
+
+/* Anmeldeformular */
+.login-form {
+  display: grid;
+  gap: 12px;
+}
+
+.feld {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.feld input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.feld input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.login-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.login-buttons .button {
+  padding: 10px 8px;
+}
+
+.konto {
+  display: grid;
+  gap: 6px;
+}
+
+.konto .button {
+  margin-top: 8px;
+}
+
+.panel-card .online-meldung {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.panel-card .online-meldung.fehler {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .online-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* auf kleinen Bildschirmen zuerst das Konto */
+  .online-konto {
+    order: -1;
+  }
+}

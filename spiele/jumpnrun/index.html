@@ -53,6 +53,7 @@
               <p class="runner-score">Dein Score: <strong id="final-score">0</strong></p>
               <p>Dein Highscore: <span id="final-highscore">0</span></p>
               <p class="runner-record" id="new-record" hidden>Neuer Highscore!</p>
+              <p class="runner-online" id="online-status"></p>
               <button class="button" type="button">Neustart</button>
             </div>
           </div>
@@ -86,6 +87,54 @@
           </div>
         </aside>
       </div>
+
+      <!-- ===== Online-Bestenliste (login.js, online.js) ===== -->
+      <section class="online" aria-labelledby="online-titel">
+        <h2 id="online-titel">Online-Bestenliste</h2>
+
+        <div class="online-grid">
+          <div class="panel-card online-liste-karte">
+            <h2>Alle Spieler</h2>
+            <div id="liste-start">
+              <p>Hier stehen alle Spieler mit ihrem Highscore, auch die aus der alten Java-Version.
+                Beim Laden verbindet sich die Seite mit Google Firebase.</p>
+              <button class="button button-secondary" id="liste-laden" type="button">Bestenliste laden</button>
+            </div>
+            <ol class="online-liste" id="online-liste" hidden></ol>
+            <p class="online-hinweis" id="liste-hinweis"></p>
+          </div>
+
+          <div class="panel-card online-konto">
+            <h2>Dein Konto</h2>
+
+            <p id="online-aus" hidden>Die Anmeldung wird gerade eingerichtet und ist bald verfügbar.</p>
+
+            <form class="login-form" id="login-form" hidden>
+              <label class="feld">
+                Spielername
+                <input id="login-name" type="text" autocomplete="username" maxlength="16" required>
+              </label>
+              <label class="feld">
+                Passwort
+                <input id="login-passwort" type="password" autocomplete="current-password" required>
+              </label>
+              <div class="login-buttons">
+                <button class="button" type="submit">Anmelden</button>
+                <button class="button button-secondary" id="login-registrieren" type="button">Registrieren</button>
+              </div>
+              <p class="online-hinweis">Neu hier? Name (3–16 Zeichen) und Passwort (mind. 6 Zeichen) wählen und auf „Registrieren“ tippen. Ohne Anmeldung zählt dein Highscore nur auf diesem Gerät.</p>
+            </form>
+
+            <div class="konto" id="konto" hidden>
+              <p>Angemeldet als <strong id="konto-name"></strong></p>
+              <p>Online-Highscore: <strong id="konto-score">…</strong></p>
+              <button class="button button-secondary" id="logout" type="button">Abmelden</button>
+            </div>
+
+            <p class="online-meldung" id="online-meldung" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -98,9 +147,12 @@
 
   <!-- Reihenfolge wichtig: erst Einstellungen und Klassen, dann der Spielablauf -->
   <script src="einstellungen.js"></script>
+  <script src="daten/alte-highscores.js"></script>
   <script src="player.js"></script>
   <script src="obstacle.js"></script>
   <script src="world.js"></script>
+  <script src="online.js"></script>
+  <script src="login.js"></script>
   <script src="jumpnrun.js"></script>
 </body>
 </html>

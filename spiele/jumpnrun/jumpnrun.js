@@ -7,8 +7,8 @@
    - läuft im Browser und auf dem Handy (Tippen = Springen)
    - Pause (Esc oder Button) und Vollbild
    - Highscore und beste Läufe werden lokal im Browser
-     gespeichert. Login und Online-Bestenliste (Firebase)
-     sind in dieser Version nicht enthalten.
+     gespeichert; wer angemeldet ist, landet zusätzlich in der
+     Online-Bestenliste (siehe online.js und login.js)
    ========================================================= */
 
 const STORAGE_KEY = "jumpnrun-daten";
@@ -35,6 +35,7 @@ const fullscreenBtn = document.getElementById("fullscreen-btn");
 const finalScoreEl = document.getElementById("final-score");
 const finalHighscoreEl = document.getElementById("final-highscore");
 const newRecordEl = document.getElementById("new-record");
+const onlineStatusEl = document.getElementById("online-status");
 
 const highscoreEl = document.getElementById("highscore");
 const lastRunEl = document.getElementById("last-run");
@@ -324,6 +325,14 @@ function endGame() {
   updatePanel();
   draw();
   showOverlay("gameover");
+
+  // Online-Highscore speichern, falls angemeldet (siehe login.js)
+  onlineStatusEl.textContent = "";
+  OnlineUI.spielBeendet(punkte).then((text) => {
+    if (state === "gameover") {
+      onlineStatusEl.textContent = text;
+    }
+  });
 }
 
 // ---------- Seitenleiste ----------
@@ -357,6 +366,11 @@ function updatePanel() {
 
 // Tastatur (KeyHandler im Original)
 document.addEventListener("keydown", (event) => {
+  // Tippen im Anmeldeformular soll das Spiel nicht steuern
+  if (event.target instanceof Element && event.target.closest("input, textarea, select")) {
+    return;
+  }
+
   if (state === "running") {
     if (SPRUNG_TASTEN.includes(event.code)) {
       event.preventDefault(); // Seite soll nicht scrollen
