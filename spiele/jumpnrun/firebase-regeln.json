@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "spieler": {
+      ".read": true,
+      ".indexOn": ["highscore"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name', 'highscore'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 16 && newData.val().matches(/^[A-Za-z0-9_-]+$/) && newData.parent().parent().parent().child('namen').child(newData.val().toLowerCase()).val() === $uid"
+        },
+        "highscore": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && (!data.exists() || newData.val() >= data.val())"
+        },
+        "$sonstiges": {
+          ".validate": false
+        }
+      }
+    },
+
+    "namen": {
+      ".read": true,
+      "$name": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid",
+        ".validate": "newData.isString() && $name.length >= 3 && $name.length <= 16 && $name.matches(/^[a-z0-9_-]+$/)"
+      }
+    }
+  }
+}

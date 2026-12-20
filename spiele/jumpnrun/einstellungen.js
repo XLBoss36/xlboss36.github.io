@@ -42,3 +42,20 @@ const BILDER = {
   player1: "imgs/PlayerTile1.png",
   player2: "imgs/PlayerTile2.png",
 };
+
+/* Online-Bestenliste mit Firebase
+   apiKey: der "Web-API-Schlüssel" aus der Firebase-Konsole
+           (Projekteinstellungen → Allgemein). Er ist für Webseiten
+           gedacht und darf öffentlich im Code stehen, sollte aber in
+           der Google-Cloud-Konsole auf https://xlboss36.github.io/*
+           eingeschränkt sein. Solange er leer ist, bleibt die
+           Online-Bestenliste ausgeschaltet.
+   datenbank: Adresse der Realtime Database
+   emailDomain: Firebase braucht für Konten eine E-Mail-Adresse.
+           Aus dem Spielernamen wird intern name@<emailDomain>.
+           Es werden nie E-Mails verschickt. */
+const FIREBASE = {
+  apiKey: "",
+  datenbank: "https://jumpandrunhighscores-default-rtdb.europe-west1.firebasedatabase.app",
+  emailDomain: "jumpandrun.xlboss36.github.io",
+};
