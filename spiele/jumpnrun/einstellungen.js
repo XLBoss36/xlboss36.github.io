@@ -55,7 +55,7 @@ const BILDER = {
            Aus dem Spielernamen wird intern name@<emailDomain>.
            Es werden nie E-Mails verschickt. */
 const FIREBASE = {
-  apiKey: "",
+  apiKey: "AIzaSyBqbSH1VVEHYLOeWG5yerFzD11rqOhW6ts",
   datenbank: "https://jumpandrunhighscores-default-rtdb.europe-west1.firebasedatabase.app",
   emailDomain: "jumpandrun.xlboss36.github.io",
 };

@@ -80,6 +80,7 @@ const Online = (() => {
       USER_DISABLED: "Dieses Konto ist gesperrt.",
       TOO_MANY_ATTEMPTS_TRY_LATER: "Zu viele Versuche. Bitte probier es später noch einmal.",
       OPERATION_NOT_ALLOWED: "Die Anmeldung ist noch nicht freigeschaltet.",
+      PASSWORD_LOGIN_DISABLED: "Die Anmeldung ist noch nicht freigeschaltet.",
       TOKEN_EXPIRED: "Bitte melde dich neu an.",
       INVALID_REFRESH_TOKEN: "Bitte melde dich neu an.",
       Permission: "Keine Berechtigung – die Online-Bestenliste ist noch nicht fertig eingerichtet.",
